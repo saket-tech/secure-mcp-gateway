@@ -1,5 +1,26 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
 
-memory/
-playbooks/
-architecture.md
-decisions.md
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

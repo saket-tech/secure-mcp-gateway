@@ -9,6 +9,7 @@ export default defineConfig({
       '/auth': 'http://localhost:8000',
       '/events': 'http://localhost:8000',
       '/mcp': 'http://localhost:8000',
+      '/mcp-sse': 'http://localhost:8000',
       '/approvals': 'http://localhost:8000',
       '/policies': 'http://localhost:8000',
       '/audit': 'http://localhost:8000',

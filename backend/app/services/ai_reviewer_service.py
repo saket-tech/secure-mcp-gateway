@@ -1,11 +1,11 @@
-"""Lightweight Gemini PR Review Agent for automated GREEN -> YELLOW -> RED governance."""
+"""Lightweight Gemini PR Review Agent service."""
 
 import json
 from typing import Any
 
 import httpx
 
-from .config import settings
+from ..core.config import settings
 
 GEMINI_MODELS = ("gemini-flash-latest", "gemini-flash-lite-latest")
 

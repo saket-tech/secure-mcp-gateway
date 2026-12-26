@@ -1,4 +1,4 @@
-"""Bidirectional Slack Block Kit sender and X-Slack-Signature verifier."""
+"""Slack Block Kit client and X-Slack-Signature verification."""
 
 import hashlib
 import hmac
@@ -8,7 +8,7 @@ from typing import Any, Optional
 
 import httpx
 
-from ..config import settings
+from ..core.config import settings
 
 
 def verify_slack_signature(
@@ -42,15 +42,17 @@ async def send_slack_approval_card(
     arguments: dict[str, Any],
     summary: Optional[str] = None,
     pr_url: Optional[str] = None,
+    urgent: bool = False,
 ) -> Optional[str]:
     """Post an interactive Block Kit approval card to Slack; returns message ts if sent."""
     if not settings.slack_bot_token or not settings.slack_channel_id:
         return None
 
+    prefix = "[URGENT] " if urgent else ""
     blocks = [
         {
             "type": "header",
-            "text": {"type": "plain_text", "text": f"[{risk_tier}] Approval Required: {tool_name}"},
+            "text": {"type": "plain_text", "text": f"{prefix}[{risk_tier}] Approval Required: {tool_name}"},
         },
         {
             "type": "section",

@@ -7,6 +7,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Settings:
     db_path: str = os.getenv("DB_PATH", "gateway.db")
+    sandbox_db_path: str = os.getenv("SANDBOX_DB_PATH", "gateway_sandbox.db")
     jwt_secret: str = os.getenv("JWT_SECRET", "dev-only-change-in-production-32bytes!")
     cors_origins: str = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
     jwt_algorithm: str = "HS256"
